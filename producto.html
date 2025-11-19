@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — Cacahui</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Poppins,Arial,sans-serif; margin:1.2rem; background:#fff8f6; color:#111}
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,0.04)}
+    nav a{margin-left:.6rem;text-decoration:none;color:#6b6b6b;font-weight:700}
+    .hero{margin-top:1rem;padding:1.4rem;border-radius:12px;background:linear-gradient(90deg,#ffdddd,#ffdddd)}
+    .product-img{
+      width:320px;
+      height:auto;
+      border-radius:12px;
+      object-fit:cover;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+      display:block;
+    }
+
+    /* New product styles — soft orange / red palette */
+    .product-card{
+      display:flex;
+      gap:1rem;
+      align-items:center;                /* centra verticalmente */
+      justify-content:center;           /* centra horizontalmente */
+      flex-wrap:wrap;
+      background:linear-gradient(180deg,#f5a780,#fa927b);
+      padding:1.2rem;
+      border-radius:12px;
+      border:1px solid rgba(198,40,40,0.06);
+      margin:0 auto;                     /* centra el card en la página */
+      max-width:980px;
+      box-shadow: 0 10px 30px rgba(198,40,40,0.04);
+      text-align:center;                 /* centra el texto del interior */
+    }
+    /* wrapper to keep image perfectly centered inside its column */
+    .image-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 360px; /* reserve space but center content */
+    }
+    .product-img{width:320px;height:320px;border-radius:50%;object-fit:cover;box-shadow:0 12px 36px rgba(198,40,40,0.08);display:block}
+    .product-info{max-width:560px;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+    /* cuadro interno que contiene la información */
+    .info-box{
+      background:linear-gradient(90deg,#fffefc,#fff9f7);
+      border:1px solid rgba(255,138,101,0.10);
+      padding:1rem;
+      border-radius:10px;
+      width:100%;
+      box-shadow:0 6px 18px rgba(198,40,40,0.03);
+      display:flex;
+      flex-direction:column;
+      align-items:center; /* centra el contenido dentro del cuadro */
+    }
+    .product-title{
+      font-family:'Fredoka One',cursive;
+      font-size:2.6rem;
+      color:#c62828;
+      margin:0 0 0.6rem;
+      text-align:center;    /* centra el título */
+      width:100%;
+      display:block;
+    }
+    .product-desc{color:#5b5f6b;margin:.6rem 0}
+    .price{color:#ff8a65;font-weight:900;font-size:1.25rem;margin:.4rem 0}
+    .nutri{
+      margin-top:1rem;
+      padding:0.8rem;
+      border-radius:10px;
+      background:linear-gradient(90deg,#fff3ee,#fff9f7);
+      border:1px solid rgba(255,138,101,0.12);
+      width:100%;
+      max-width:400px;
+      align-self:center; /* centra la caja nutricional dentro del cuadro */
+    }
+    .nutri h4{margin:0 0 .4rem;color:#c03a2f}
+    .nutri .row{display:flex;justify-content:space-between;font-weight:600;padding:.25rem 0;border-bottom:1px dashed rgba(0,0,0,0.03)}
+    .nutri .row:last-child{border-bottom:0}
+  </style>
+    <section class="hero" aria-labelledby="prod-title">
+      <h1 id="prod-title" class="product-title">Cacahui — Traditional Mexican Mazapán</h1>
+
+      <div class="product-card" style="margin-top:0.6rem">
+        <div class="image-wrap">
+          <img src="imagenes/banner.png" alt="Cacahui traditional mazapán" class="product-img">
+
+        </div>
+
+        <div class="product-info">
+          <div class="info-box">
+            <p class="product-desc">Peanut mazapán made artisanally in small batches with roasted peanuts and cane sugar. Ultra‑smooth texture that melts in the mouth, with natural nutty and caramel notes. Secure shipping from Mexico to Germany.</p>
+            
+            <div class="nutri" aria-label="Nutritional information — approximate values">
+              <h4>Nutritional information (per serving 30 g — approximate)</h4>
+              <div class="row"><span>Energy</span><span>≈ 130 kcal</span></div>
+              <div class="row"><span>Fat</span><span>4.9 g</span></div>
+              <div class="row"><span> — Saturated</span><span>0.7 g</span></div>
+              <div class="row"><span>Carbohydrates</span><span>19 g</span></div>
+              <div class="row"><span> — Sugars</span><span>16.4 g</span></div>
+              <div class="row"><span>Protein</span><span>2.5 g</span></div>
+          
+              <p style="margin:.6rem 0 0;color:#6b6b6b;font-size:.9rem"></p>
+            </div>
+
+            <p style="margin-top:1rem"><a href="pagina.html" style="color:#c62828;text-decoration:none;font-weight:700">Back to home</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CACAHUI — Featured Product</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#fff7f5;
+      --bg2:#fffaf0;
+      --accent-red:#c62828;
+      --accent-orange:#ff8a65;
+      --muted:#5b5f6b;
+      --radius:16px;
+      --container:1100px;
+      --footer-height:80px;
+      --logo-size:110px;
+      --logo-size-mobile:72px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      padding:1.2rem;
+    }
+
+    .site{
+      max-width:var(--container);
+      margin:0 auto;
+      padding:1rem;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      background:linear-gradient(135deg,#fff 0%, #fff4f2 100%);
+      padding:1.2rem 1.4rem;
+      border-radius:18px;
+      box-shadow:0 12px 36px rgba(10,20,40,0.06);
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    .brand{display:flex;align-items:center;gap:1rem}
+    .logo{
+      width:var(--logo-size);
+      height:var(--logo-size);
+      aspect-ratio: 1/1;
+      flex:0 0 var(--logo-size);
+      min-width:var(--logo-size);
+      min-height:var(--logo-size);
+      border-radius:50%;
+      overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 8px 26px rgba(198,40,40,0.16), inset 0 3px 8px rgba(255,255,255,0.22);
+      transform:none;
+    }
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+    }
+    .brand .name{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand .name .title{
+      font-family: 'Fredoka One', 'Bangers', cursive;
+      font-size:1.4rem;
+      color:var(--accent-red);
+      letter-spacing:0.6px;
+    }
+    .brand .name .tag{
+      font-size:.9rem;
+      color:var(--muted);
+      font-style:italic;
+    }
+
+    nav{display:flex;gap:.9rem;align-items:center}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:.6rem .9rem;
+      border-radius:10px;
+      font-weight:700;
+      font-size:1.05rem;
+    }
+    nav a:hover{
+      background:linear-gradient(90deg, rgba(198,40,40,0.06), rgba(255,138,101,0.04));
+      color:#111;
+    }
+
+    .actions{display:flex;gap:.6rem;align-items:center}
+    .search{display:flex;align-items:center;gap:.4rem;background:#fff;padding:.45rem;border-radius:12px;border:1px solid #fde7e7}
+    .search input{border:0;padding:.5rem .7rem;border-radius:8px;outline:none;font-size:.98rem;background:transparent}
+
+    /* Hero */
+    .hero{
+      margin-top:1rem;
+      background: linear-gradient(180deg, rgba(255,245,244,0.95), rgba(255,251,249,0.95));
+      border-radius:20px;
+      padding:2rem;
+      display:flex;
+      gap:1.5rem;
+      align-items:center;
+      box-shadow: 0 14px 44px rgba(10,20,40,0.06);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-left{flex:1;z-index:2}
+    .hero-title{
+      font-family:'Bangers', cursive;
+      font-size:2.4rem;margin:0 0 .4rem;color:var(--accent-red);
+      text-shadow:0 2px 0 rgba(255,255,255,0.6);
+      text-align:left;
+    }
+    .hero-lead{color:var(--muted);margin:0 0 1rem;font-weight:600}
+    .hero-slogan{
+      margin-top:.3rem;color:var(--accent-orange);font-weight:800;font-size:1rem;
+      font-style:italic;
+    }
+    .cta{background:linear-gradient(90deg,var(--accent-red),var(--accent-orange));color:#fff;padding:.9rem 1.2rem;border-radius:14px;border:0;cursor:pointer;font-weight:800}
+    .secondary{background:#fff;padding:.7rem;border-radius:12px;border:1px solid rgba(0,0,0,0.04);cursor:pointer;display:inline-block;text-decoration:none;color:inherit}
+
+    .hero-right{
+      width:420px;height:280px;border-radius:18px;background:linear-gradient(135deg,#fff7f7,#fffdf9);
+      display:flex;align-items:center;justify-content:center;color:var(--accent-red);font-weight:700;flex-shrink:0;z-index:2;
+      box-shadow: 0 10px 36px rgba(198,40,40,0.06);
+      border:1px dashed rgba(0,0,0,0.03);
+    }
+
+    /* Featured product */
+    .featured{
+      margin-top:1.2rem;
+      display:flex;
+      gap:1rem;
+      align-items:stretch;
+    }
+    .featured .product{
+      flex:1;
+      background:linear-gradient(180deg,#fff,#fff6f5);
+      border-radius:16px;
+      padding:1.2rem;
+      box-shadow:0 12px 36px rgba(10,20,40,0.06);
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      border:1px solid rgba(198,40,40,0.06);
+    }
+    .product .media{
+      width:320px;height:220px;border-radius:12px;background:linear-gradient(135deg,#fff0f0,#fff8f6);display:flex;align-items:center;justify-content:center;overflow:hidden;
+    }
+    .product .media img{width:100%;height:100%;object-fit:cover}
+    .product .info{flex:1;display:flex;flex-direction:column;gap:.6rem}
+    .product .title{font-family:'Fredoka One', cursive;font-size:1.4rem;color:var(--accent-red);font-weight:800}
+    .product .desc{color:var(--muted)}
+    .product .price{color:var(--accent-orange);font-weight:900;font-size:1.25rem}
+    .product .buy{display:flex;gap:.6rem;margin-top:auto}
+
+    /* Footer */
+    .newsletter{margin-top:1rem;padding:1rem;border-radius:12px;background:linear-gradient(90deg,#fff 0%, #fff8f6 100%);display:flex;gap:1rem;align-items:center;justify-content:space-between;border:1px solid rgba(255,184,107,0.06)}
+    footer{margin-top:1rem;padding:1rem;border-radius:12px;background:linear-gradient(180deg,#fff,#fff8f8);color:var(--muted);display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(0,0,0,0.03)}
+
+    @media (max-width:900px){
+      header{padding:1rem}
+      nav{display:none}
+      .hero{flex-direction:column}
+      .hero-right{width:100%;height:160px}
+      .featured{flex-direction:column}
+      .product .media{width:100%;height:180px}
+     .logo{
+        width:var(--logo-size-mobile);
+        height:var(--logo-size-mobile);
+        flex:0 0 var(--logo-size-mobile);
+     }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+         <div class="logo">
+          <img src="imagenes/banner.png" alt="CACAHUI logo">
+         </div>
+          <div class="name">
+          <div class="title">CACAHUI</div>
+          <div class="tag">So soft, it melts your heart — So zart, es schmiltz dein Herz</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="pagina.html">Home</a>
+        <a href="producto.html">Product</a>
+        <a href="global.html">Global Market Strategy</a>
+        <a href="contacto.html">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <div class="search" role="search" aria-label="Search products">
+          <input type="search" placeholder="Search..." aria-label="Search">
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title" class="hero-title">CACAHUI — Artisanal Peanut Mazapán</h1>
+        <p class="hero-lead">Traditional Mexican mazapán made in small batches from selected peanuts. Ultra‑smooth texture that melts in your mouth with natural caramel and nutty notes. Perfect for gifting, desserts, and special occasions.</p>
+        <div class="hero-slogan">Direct shipping to Germany from Mexico — secure packaging & tracking included (estimated 7–14 business days)</div>
+        <div style="display:flex;gap:.8rem;margin-top:1rem">
+          <button class="cta">Buy now</button>
+          <a class="secondary" href="producto.html">More information</a>
+        </div>
+      </div>
+
+      <div class="media" aria-hidden="true">
+          <img src="imagenes/maza.png" alt="Cacahui mazapán">
+        </div>
+    </section>
+
+    <div class="newsletter" aria-label="Newsletter">
+      <div>
+        <strong>Subscribe for treats</strong>
+        <div style="color:var(--muted);font-size:.95rem">Receive recipes and special releases.</div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex:1;max-width:520px;margin-left:1rem">
+        <input type="email" placeholder="you@your.email" aria-label="Email">
+        <button class="cta">Subscribe</button>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2025 CACAHUI. All rights reserved.</div>
+      <div style="display:flex;gap:.6rem;color:var(--muted)">
+        <a href="#" style="color:var(--muted);text-decoration:none">Privacy</a>
+        <a href="#" style="color:var(--muted);text-decoration:none">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // simple mobile nav behaviour (no-op links)
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{}));
+  </script>
+</body>
+</html>
